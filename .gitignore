@@ -1,0 +1,9 @@
+*.o
+*.out
+*.log
+*.err
+*.a
+*.bin
+docs/doxygen
+make_private.inc
+.vscode/*
