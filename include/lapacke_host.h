@@ -14,6 +14,7 @@
 
 #ifndef __CC_HETERO__
 #ifndef __LAPACK_INTEL__
+#define MKL_Complex16 dcmplx
 #include <mkl.h>
 #else // __LAPACK_INTEL__
 // #include "<your LAPACKE path on host>"
