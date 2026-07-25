@@ -119,12 +119,15 @@ void device_hill_window_tcf_tcf(
                     }
                     _tmpProd = pow(_tmpProd, _tmpB);
                     tmp_result = _tmpProd;
-                    _tmpNormalization += _tmpProd;
+                    
+                    // _tmpNormalization += _tmpProd; // ! Fix. 
                 }
             }
             tmp_result *= (1.0+_HILL_WINDOW_TCF_->nF*gammaD);  // ! rescale the off-diagonal TCFs
             tcf_result[2*(em*_HILL_WINDOW_TCF_->nF+en)] = creal(tmp_result);
             tcf_result[2*(em*_HILL_WINDOW_TCF_->nF+en)+1] = cimag(tmp_result);
+
+            if(em == en) _tmpNormalization += creal(tmp_result);
         }
     }
     tcf_result[2*_HILL_WINDOW_TCF_->nF*_HILL_WINDOW_TCF_->nF] = _tmpNormalization;
