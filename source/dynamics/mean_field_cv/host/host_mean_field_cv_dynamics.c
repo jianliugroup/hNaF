@@ -106,13 +106,13 @@ void host_mean_field_cv_dynamics_parser(
     }
     _MEAN_FIELD_CV_SETUP_->representationDynamicsElectronic = _MEAN_FIELD_CV_DYNAMICS_->electronicRepresentation;
 
-    signalRead = fscanf(fp, "Gamma = %lf\n", &(_MEAN_FIELD_CV_DYNAMICS_->gamma));
-    if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] mean_field_cv_dynamics_parser(): Cannot read the mean-field gamma\n");
-        if(flag_print) printf("[ERROR] mean_field_cv_dynamics_parser(): Terminated with exit 1.\n");
-        exit(1);
-    }
-    if(flag_print) printf("Gamma                                      %lf\n", _MEAN_FIELD_CV_DYNAMICS_->gamma);
+    // signalRead = fscanf(fp, "Gamma = %lf\n", &(_MEAN_FIELD_CV_DYNAMICS_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] mean_field_cv_dynamics_parser(): Cannot read the mean-field gamma\n");
+    //     if(flag_print) printf("[ERROR] mean_field_cv_dynamics_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                      %lf\n", _MEAN_FIELD_CV_DYNAMICS_->gamma);
 
     fclose(fp);
     return;

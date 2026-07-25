@@ -14,7 +14,7 @@
  * A legal input eic file should be formatted as follows:
  * ```
 RepresentationInitialCondition = <representation>
-Gamma = <gamma>
+Gamma = ("W" as (sqrt(nF+1)-1)/nF)
 Density_matrix_mode = <density_matrix_mode>
 Initial_state = <initial_state>
 ```

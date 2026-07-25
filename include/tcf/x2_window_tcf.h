@@ -19,7 +19,6 @@
  * ```
  * x2_window
  * RepresentationCorrelationFunction = <diabatic / adiabatic>
- * Gamma = <value>
  * ```
  * where the RepresentationCorrelationFunction defines the representation of the correlation function, which can be either diabatic or adiabatic, and Gamma is the rescaling parameter in the x2 method, required to be 
  * \f[\gamma_W = \frac{\sqrt{F+1}-1}{F}\f]

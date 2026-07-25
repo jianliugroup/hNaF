@@ -18,7 +18,7 @@
  * ```
 RepresentationDynamics = <representation>
 RepresentationElectronicDynamics = <representation>
-Gamma = <gamma>
+Gamma = ("Z = 0, H = 1/2, W = gamma_W, T = 1/3")
 ```
  *
  * `RepresentationDynamics` defines the representation of the dynamics and the nuclear force that is evaluated under.

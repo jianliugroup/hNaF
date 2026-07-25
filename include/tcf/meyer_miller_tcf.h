@@ -18,7 +18,7 @@
  * ```
  * meyer_miller
  * RepresentationCorrelationFunction = <adiabatic/diabatic>
- * Gamma = <double>
+ * Gamma = (Z = 0, H = 0.5, W = gamma_W, T = 1/3)
  * ```
  * 
  * The representation of the correlation function can be either adiabatic or diabatic.

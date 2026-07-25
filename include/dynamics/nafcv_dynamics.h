@@ -22,14 +22,11 @@
  * ```
 RepresentationDynamics = <Representation>
 RepresentationElectronicDynamics = <Representation>
-Gamma = <Gamma>
 Diabatic_constant_couplings = <true or false>
 ```
  * Here, the <Representation> of `RepresentationDynamics` can be "adiabatic" or "nonadc-adiabatic", determining how forces on nuclei are calculated. The `nonadc-adiabatic` option is based on a diabatic representation via a unitary transformation and is valid only under a diabatic representation is defined. The results are the same.
  *
  * The <Representation> of `RepresentationElectronicDynamics` can be "adiabatic" or "diabatic", determining how electronic wavefunction is propagated.
- *
- * The `Gamma` parameter is a deprecated double and has no effect in this dynamics.
  *
  * The 'Diabatic_constant_couplings' option is a boolean value (true or false) to switch on/off skipping calculating the off-diagonal matrix elements of the derivatives of diabatic potential energy matrix. It is recommended to set it to true when the diabatic couplings are nearly constant, as it can significantly speed up our simulation. Otherwise, it should be set to false.
  * 

@@ -76,13 +76,32 @@ void host_stiefel_eic_parser(
     }
     _STIEFEL_EIC_->representation = _STIEFEL_SETUP_->representationInitialCondition;
     
-    signalRead = fscanf(fp, "Gamma = %lf\n", &(_STIEFEL_EIC_->gamma));
+    // signalRead = fscanf(fp, "Gamma = %lf\n", &(_STIEFEL_EIC_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] stiefel_parser(): Cannot read the stiefel gamma\n");
+    //     if(flag_print) printf("[ERROR] stiefel_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                      %lf\n", _STIEFEL_EIC_->gamma);
+    signalRead = fscanf(fp, "Gamma = %s\n", buffer);
     if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] stiefel_parser(): Cannot read the stiefel gamma\n");
-        if(flag_print) printf("[ERROR] stiefel_parser(): Terminated with exit 1.\n");
+        if(flag_print) printf("[ERROR] spherical_parser(): Cannot read the spherical gamma\n");
+        if(flag_print) printf("[ERROR] spherical_parser(): Terminated with exit 1.\n");
         exit(1);
     }
-    if(flag_print) printf("Gamma                                      %lf\n", _STIEFEL_EIC_->gamma);
+    
+    if(strcmp(buffer, "H") == 0) {
+        if(flag_print) printf("Gamma                                      H\n");
+        _STIEFEL_EIC_->gamma = 0.5;
+    } else if(strcmp(buffer, "W") == 0) {
+        if(flag_print) printf("Gamma                                      W\n");
+        _STIEFEL_EIC_->gamma = (sqrt(_STIEFEL_EIC_->nF + 1.0) - 1.0) / _STIEFEL_EIC_->nF;
+    } else {
+        if(flag_print) printf("[ERROR] spherical_parser(): Gamma value not supported\n");
+        if(flag_print) printf("[ERROR] spherical_parser(): Terminated with exit 1.\n");
+        exit(1);
+    }
+    if(flag_print) printf("Gamma_value                                %lf\n", _STIEFEL_EIC_->gamma); 
 
     signalRead = fscanf(fp, "Density_matrix_mode = %s\n", buffer);
     if(signalRead != 1) {

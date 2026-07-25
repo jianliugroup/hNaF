@@ -76,13 +76,30 @@ void host_uniform_domination_rescaled_eic_parser(
     }
     _UNIFORM_DOMINATION_RESCALED_EIC_->representation = _UNIFORM_DOMINATION_RESCALED_SETUP_->representationInitialCondition;
 
-    signalRead = fscanf(fp, "Gamma = %lf\n", &(_UNIFORM_DOMINATION_RESCALED_EIC_->gamma));
+    // signalRead = fscanf(fp, "Gamma = %lf\n", &(_UNIFORM_DOMINATION_RESCALED_EIC_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] uniform_domination_rescaled_parser(): Cannot read the uniform_domination_resclaed gamma\n");
+    //     if(flag_print) printf("[ERROR] uniform_domination_rescaled_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                      %lf\n", _UNIFORM_DOMINATION_RESCALED_EIC_->gamma);
+
+    signalRead = fscanf(fp, "Gamma = %s\n", buffer);
     if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] uniform_domination_rescaled_parser(): Cannot read the uniform_domination_resclaed gamma\n");
-        if(flag_print) printf("[ERROR] uniform_domination_rescaled_parser(): Terminated with exit 1.\n");
+        if(flag_print) printf("[ERROR] spherical_parser(): Cannot read the spherical gamma\n");
+        if(flag_print) printf("[ERROR] spherical_parser(): Terminated with exit 1.\n");
         exit(1);
     }
-    if(flag_print) printf("Gamma                                      %lf\n", _UNIFORM_DOMINATION_RESCALED_EIC_->gamma);
+    
+    if(strcmp(buffer, "W") == 0) {
+        if(flag_print) printf("Gamma                                      W\n");
+        _UNIFORM_DOMINATION_RESCALED_EIC_->gamma = (sqrt(_UNIFORM_DOMINATION_RESCALED_EIC_->nF + 1.0) - 1.0) / _UNIFORM_DOMINATION_RESCALED_EIC_->nF;
+    } else {
+        if(flag_print) printf("[ERROR] spherical_parser(): Gamma value not supported\n");
+        if(flag_print) printf("[ERROR] spherical_parser(): Terminated with exit 1.\n");
+        exit(1);
+    }
+    if(flag_print) printf("Gamma_value                                %lf\n", _UNIFORM_DOMINATION_RESCALED_EIC_->gamma); 
 
     signalRead = fscanf(fp, "Density_matrix_mode = %s\n", buffer);
     if(signalRead != 1) {

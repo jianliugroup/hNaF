@@ -106,13 +106,13 @@ void host_nafcv_dynamics_parser(
     }
     _NAFCV_SETUP_->representationDynamicsElectronic = _NAFCV_DYNAMICS_->electronicRepresentation;
 
-    signalRead = fscanf(fp, "Gamma = %lf\n", &(_NAFCV_DYNAMICS_->gamma));
-    if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] nafcv_dynamics_parser(): Cannot read the mean-field gamma\n");
-        if(flag_print) printf("[ERROR] nafcv_dynamics_parser(): Terminated with exit 1.\n");
-        exit(1);
-    }
-    if(flag_print) printf("Gamma                                      %lf\n", _NAFCV_DYNAMICS_->gamma);
+    // signalRead = fscanf(fp, "Gamma = %lf\n", &(_NAFCV_DYNAMICS_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] nafcv_dynamics_parser(): Cannot read the mean-field gamma\n");
+    //     if(flag_print) printf("[ERROR] nafcv_dynamics_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                      %lf\n", _NAFCV_DYNAMICS_->gamma);
 
     signalRead = fscanf(fp, "Diabatic_constant_couplings = %s\n", buffer);
     if(signalRead != 1) {

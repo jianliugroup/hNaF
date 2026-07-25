@@ -25,7 +25,6 @@
  * ```
  * triangle_window
  * RepresentationCorrelationFunction = <diabatic / adiabatic>
- * Gamma = <double>
  * Density_matrix_mode = <single_state>
  * Initial_state = <int>
  * ```

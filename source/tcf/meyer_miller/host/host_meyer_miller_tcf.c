@@ -84,14 +84,37 @@ void host_meyer_miller_tcf_parser(
     _MEYER_MILLER_TCF_->representation = _MEYER_MILLER_SETUP_->representationSampling;
     if(flag_print) printf("RepresentationCorrelationFunction            %s\n", buffer);
     
-    signalRead = fscanf(tcf_fp, "Gamma = %lf\n", &(_MEYER_MILLER_TCF_->gamma));
+    // signalRead = fscanf(tcf_fp, "Gamma = %lf\n", &(_MEYER_MILLER_TCF_->gamma));
+    // if(signalRead != 1) {
+    //     printf("[ERROR] meyer_miller_parser(): Cannot read the gamma of the correlation function.\n");
+    //     printf("[ERROR] meyer_miller_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                       %lf\n", _MEYER_MILLER_TCF_->gamma);
+
+    signalRead = fscanf(tcf_fp, "Gamma = %s\n", buffer);
     if(signalRead != 1) {
-        printf("[ERROR] meyer_miller_parser(): Cannot read the gamma of the correlation function.\n");
-        printf("[ERROR] meyer_miller_parser(): Terminated with exit 1.\n");
+        if(flag_print) printf("[ERROR] meyer_miller_tcf_parser(): Cannot read the mean-field gamma\n");
+        if(flag_print) printf("[ERROR] meyer_miller_tcf_parser(): Terminated with exit 1.\n");
         exit(1);
     }
-    if(flag_print) printf("Gamma                                       %lf\n", _MEYER_MILLER_TCF_->gamma);
-
+    if(strcmp("Z",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      Z = 0\n");
+        _MEYER_MILLER_TCF_->gamma = 0.0;
+    } else if(strcmp("H",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      H = 1/2\n");
+        _MEYER_MILLER_TCF_->gamma = 0.5;
+    } else if(strcmp("W",buffer) == 0) {
+        _MEYER_MILLER_TCF_->gamma = (sqrt(_MEYER_MILLER_TCF_->nF) - 1.0) / _MEYER_MILLER_TCF_->nF;
+        if(flag_print) printf("Gamma                                      W = %lf\n", _MEYER_MILLER_TCF_->gamma);
+    } else if(strcmp("T",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      T = 1/3\n");
+        _MEYER_MILLER_TCF_->gamma = 1.0/3.0;
+    } else {
+        if(flag_print) printf("[ERROR] meyer_miller_tcf_parser(): Gamma not supported\n");
+        if(flag_print) printf("[ERROR] meyer_miller_tcf_parser(): Terminated with exit 1.\n");
+        exit(1);
+    }
     return;
 
 }

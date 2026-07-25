@@ -87,13 +87,14 @@ void host_triangle_window_tcf_parser(
     _TRIANGLE_WINDOW_TCF_->representation = _TRIANGLE_WINDOW_SETUP_->representationSampling;
     if(flag_print) printf("RepresentationCorrelationFunction            %s\n", buffer);
    
-    signalRead = fscanf(tcf_fp, "Gamma = %lf\n", &(_TRIANGLE_WINDOW_TCF_->gamma));
-    if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] meyer_miller_parser(): Cannot read the gamma of the correlation function.\n");
-        if(flag_print) printf("[ERROR] meyer_miller_parser(): Terminated with exit 1.\n");
-        exit(1);
-    }
-    if(flag_print) printf("Gamma                                       %lf\n", _TRIANGLE_WINDOW_TCF_->gamma);
+    // signalRead = fscanf(tcf_fp, "Gamma = %lf\n", &(_TRIANGLE_WINDOW_TCF_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] meyer_miller_parser(): Cannot read the gamma of the correlation function.\n");
+    //     if(flag_print) printf("[ERROR] meyer_miller_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                       %lf\n", _TRIANGLE_WINDOW_TCF_->gamma);
+    _TRIANGLE_WINDOW_TCF_->gamma = 0.0;
 
     _SAFE_MALLOC_HOST_(_TRIANGLE_WINDOW_TCF_->initialDensityMatrix,dcmplx,_TRIANGLE_WINDOW_TCF_->nF*_TRIANGLE_WINDOW_TCF_->nF,sizeof(dcmplx));
 

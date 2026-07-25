@@ -105,13 +105,37 @@ void host_mean_field_dynamics_parser(
     }
     _MEAN_FIELD_SETUP_->representationDynamicsElectronic = _MEAN_FIELD_DYNAMICS_->electronicRepresentation;
 
-    signalRead = fscanf(fp, "Gamma = %lf\n", &(_MEAN_FIELD_DYNAMICS_->gamma));
+    // signalRead = fscanf(fp, "Gamma = %lf\n", &(_MEAN_FIELD_DYNAMICS_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Cannot read the mean-field gamma\n");
+    //     if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                      %lf\n", _MEAN_FIELD_DYNAMICS_->gamma);
+
+    signalRead = fscanf(fp, "Gamma = %s\n", buffer);
     if(signalRead != 1) {
         if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Cannot read the mean-field gamma\n");
         if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Terminated with exit 1.\n");
         exit(1);
     }
-    if(flag_print) printf("Gamma                                      %lf\n", _MEAN_FIELD_DYNAMICS_->gamma);
+    if(strcmp("Z",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      Z = 0\n");
+        _MEAN_FIELD_DYNAMICS_->gamma = 0.0;
+    } else if(strcmp("H",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      H = 1/2\n");
+        _MEAN_FIELD_DYNAMICS_->gamma = 0.5;
+    } else if(strcmp("W",buffer) == 0) {
+        _MEAN_FIELD_DYNAMICS_->gamma = (sqrt(_MEAN_FIELD_DYNAMICS_->nF) - 1.0) / _MEAN_FIELD_DYNAMICS_->nF;
+        if(flag_print) printf("Gamma                                      W = %lf\n", _MEAN_FIELD_DYNAMICS_->gamma);
+    } else if(strcmp("T",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      T = 1/3\n");
+        _MEAN_FIELD_DYNAMICS_->gamma = 1.0/3.0;
+    } else {
+        if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Gamma not supported\n");
+        if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Terminated with exit 1.\n");
+        exit(1);
+    }
 
     fclose(fp);
     return;

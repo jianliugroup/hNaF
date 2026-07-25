@@ -19,7 +19,7 @@
  * ```
 RepresentationDynamics = <Representation>
 RepresentationElectronicDynamics = <Representation>
-Gamma = <Gamma>
+Gamma = (Z = 0, H = 0.5, W = gamma_W, T = 1/3)
 Diabatic_constant_couplings = <true or false>
 ```
  * Here, the <Representation> of `RepresentationDynamics` can be "adiabatic" or "nonadc-adiabatic", determining how forces on nuclei are calculated. The `nonadc-adiabatic` option is based on a diabatic representation via a unitary transformation and is valid only under a diabatic representation is defined. The results are the same.

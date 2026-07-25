@@ -19,7 +19,6 @@
  * ```
 RepresentationDynamics = <representation>
 RepresentationElectronicDynamics = <representation>
-Gamma = <gamma>
 ```
  *
  * `RepresentationDynamics` defines the representation of the dynamics and the nuclear force that is evaluated under.
@@ -27,8 +26,6 @@ Gamma = <gamma>
  * 
  * `RepresentationElectronicDynamics` defines the representation of the electronic evolution, i.e., which set of electronic coordinates are propagated.
  * It can be `diabatic` or `adiabatic`.
- * 
- * `Gamma` is a DEPRECATED double parameter and has NO effect on dynamics.
  * 
  */
 
@@ -55,7 +52,7 @@ struct mean_field_cv_dynamics {
     int electronicRepresentation;      // representation for electronic evolution
     int nF;                             // number of electronic states
     int nN;                             // number of nuclear states
-    double gamma;                       // CPS gamma
+    // double gamma;                       // CPS gamma
 };
 
 /**

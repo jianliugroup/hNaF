@@ -14,7 +14,7 @@
  * A legal input should be in the following format:
  *```
 RepresentationInitialCondition = <representation>
-Gamma = <gamma>
+Gamma = ("H" or "W", with the first as 1/2, and the second as (sqrt(nF+1)-1)/nF)
 Density_matrix_mode = <density_matrix_mode>
 ...
 ```

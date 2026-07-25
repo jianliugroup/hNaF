@@ -87,13 +87,15 @@ void host_x2_window_tcf_parser(
     _X2_WINDOW_TCF_->representation = _X2_WINDOW_SETUP_->representationSampling;
     if(flag_print) printf("RepresentationCorrelationFunction            %s\n", buffer);
    
-    signalRead = fscanf(tcf_fp, "Gamma = %lf\n", &(_X2_WINDOW_TCF_->gamma));
-    if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] meyer_miller_parser(): Cannot read the gamma of the correlation function.\n");
-        if(flag_print) printf("[ERROR] meyer_miller_parser(): Terminated with exit 1.\n");
-        exit(1);
-    }
-    if(flag_print) printf("Gamma                                       %lf\n", _X2_WINDOW_TCF_->gamma);
+    // signalRead = fscanf(tcf_fp, "Gamma = %lf\n", &(_X2_WINDOW_TCF_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] meyer_miller_parser(): Cannot read the gamma of the correlation function.\n");
+    //     if(flag_print) printf("[ERROR] meyer_miller_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                       %lf\n", _X2_WINDOW_TCF_->gamma);
+
+    _X2_WINDOW_TCF_->gamma = (sqrt(_X2_WINDOW_TCF_->nF + 1.0) - 1.0) / _X2_WINDOW_TCF_->nF;
 
     return;
 

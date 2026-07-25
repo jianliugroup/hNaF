@@ -105,13 +105,38 @@ void host_naf_dynamics_parser(
     }
     _NAF_SETUP_->representationDynamicsElectronic = _NAF_DYNAMICS_->electronicRepresentation;
 
-    signalRead = fscanf(fp, "Gamma = %lf\n", &(_NAF_DYNAMICS_->gamma));
+    // signalRead = fscanf(fp, "Gamma = %lf\n", &(_NAF_DYNAMICS_->gamma));
+    // if(signalRead != 1) {
+    //     if(flag_print) printf("[ERROR] naf_dynamics_parser(): Cannot read the mean-field gamma\n");
+    //     if(flag_print) printf("[ERROR] naf_dynamics_parser(): Terminated with exit 1.\n");
+    //     exit(1);
+    // }
+    // if(flag_print) printf("Gamma                                      %lf\n", _NAF_DYNAMICS_->gamma);
+
+
+    signalRead = fscanf(fp, "Gamma = %s\n", buffer);
     if(signalRead != 1) {
-        if(flag_print) printf("[ERROR] naf_dynamics_parser(): Cannot read the mean-field gamma\n");
-        if(flag_print) printf("[ERROR] naf_dynamics_parser(): Terminated with exit 1.\n");
+        if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Cannot read the mean-field gamma\n");
+        if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Terminated with exit 1.\n");
         exit(1);
     }
-    if(flag_print) printf("Gamma                                      %lf\n", _NAF_DYNAMICS_->gamma);
+    if(strcmp("Z",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      Z = 0\n");
+        _NAF_DYNAMICS_->gamma = 0.0;
+    } else if(strcmp("H",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      H = 1/2\n");
+        _NAF_DYNAMICS_->gamma = 0.5;
+    } else if(strcmp("W",buffer) == 0) {
+        _NAF_DYNAMICS_->gamma = (sqrt(_NAF_DYNAMICS_->nF) - 1.0) / _NAF_DYNAMICS_->nF;
+        if(flag_print) printf("Gamma                                      W = %lf\n", _NAF_DYNAMICS_->gamma);
+    } else if(strcmp("T",buffer) == 0) {
+        if(flag_print) printf("Gamma                                      T = 1/3\n");
+        _NAF_DYNAMICS_->gamma = 1.0/3.0;
+    } else {
+        if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Gamma not supported\n");
+        if(flag_print) printf("[ERROR] mean_field_dynamics_parser(): Terminated with exit 1.\n");
+        exit(1);
+    }
 
     signalRead = fscanf(fp, "Diabatic_constant_couplings = %s\n", buffer);
     if(signalRead != 1) {
