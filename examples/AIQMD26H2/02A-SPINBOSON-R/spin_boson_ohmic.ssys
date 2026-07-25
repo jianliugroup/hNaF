@@ -1,0 +1,21 @@
+Number_of_electronic_states = 2
+Number_of_nuclear_DOFs = 300
+System_Hamiltonian
+1.0 0.0     1.0 0.0
+1.0 0.0     -1.0 0.0
+Number_of_baths = 1
+Total_number_of_couplings = 2
+Total_number_of_coupled_sites = 2
+Bathtype = ohmic
+BathNDOF = 300
+Beta = 5.0
+Ohmic_alpha = 0.1
+Ohmic_omegac = 1.0
+Number_of_coupling_elements = 2
+Coupling_elements
+0 0     1 1
+Coupling_coefficients
+1.0 0.0     -1.0 0.0
+Number_of_coupled_sites = 2
+Coupled_sites
+0 1

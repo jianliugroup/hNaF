@@ -1,0 +1,15 @@
+Title = spin_boson
+Output = spin_boson.bin
+Number_of_initial_conditions_per_batch = 2000
+Number_of_batches = 10
+RNG_seed = 779977
+Total_time = 20.0
+Time_step = 0.01
+Number_of_steps_per_sample = 1
+System_category = spin_boson
+Nuclear_initial_condition_category = equilibrium_wigner
+Dynamics_category = naf
+Electronic_initial_condition_category = uniform_domination_rescaled
+Number_of_TCFs = 1
+Correlation_function_category_list
+Correlation_function_category = hill_window

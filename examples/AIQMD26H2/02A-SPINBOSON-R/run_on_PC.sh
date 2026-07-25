@@ -1,0 +1,1 @@
+mpirun -n 10 ./../../hNaF/build/hNaF.out task.sin spin_boson_ohmic.ssys equilibrium_wigner.snic hweic.seic naf.sdyn tcfs.stcf >log_PC.log 2>log_PC.err

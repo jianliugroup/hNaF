@@ -1,0 +1,10 @@
+hill_window
+RepresentationCorrelationFunction = diabatic
+nuclear
+Number_of_nuclear_TCFs = 1
+Type_category = diy
+Category_list
+1
+Type_mode = diy
+Mode_list
+1

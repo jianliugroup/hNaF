@@ -1,0 +1,4 @@
+RepresentationInitialCondition = diabatic
+Gamma = W
+Density_matrix_mode = single_state
+Initial_state = 1

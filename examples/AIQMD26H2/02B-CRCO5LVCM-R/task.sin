@@ -1,0 +1,16 @@
+Title = crco5
+Output = crco5.bin
+Number_of_initial_conditions_per_batch = 20
+Number_of_batches = 10
+RNG_seed = 779977
+Total_time = 41341.373336
+Time_step = 0.413414
+Number_of_steps_per_sample = 100
+System_category = spin_boson
+Nuclear_initial_condition_category = ground_state_wigner
+Dynamics_category = naf
+Electronic_initial_condition_category = uniform_domination_rescaled
+Number_of_TCFs = 2
+Correlation_function_category_list
+Correlation_function_category = hill_window
+Correlation_function_category = nuclear

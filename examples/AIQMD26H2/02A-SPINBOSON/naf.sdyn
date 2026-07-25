@@ -1,0 +1,4 @@
+RepresentationDynamics = nonadc-diabatic
+RepresentationElectronicDynamics = diabatic
+Gamma = W
+Diabatic_constant_couplings = true

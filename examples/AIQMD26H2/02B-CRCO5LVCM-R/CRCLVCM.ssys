@@ -1,0 +1,39 @@
+Number_of_electronic_states = 3
+Number_of_nuclear_DOFs = 2
+System_Hamiltonian
+0.0015581712731882373 0.0	0.0 0.0	0.0 0.0	
+0.0 0.0 0.0015581712731882373 0.0	0.0 0.0	
+0.0 0.0	0.0 0.0	0.01596390568568326 0.0	
+Number_of_baths = 2
+Total_number_of_couplings = 8
+Total_number_of_coupled_sites = 6
+Bathtype = diy
+BathNDOF = 1
+Beta = 0.0
+Frequency_list
+0.000474066260003025
+Coupling_list
+-1.0
+Number_of_coupling_elements = 4
+Coupling_elements
+0 1	1 0	1 2	2 1
+Coupling_coefficients
+2.624476594231249e-05 0.0 2.624476594231249e-05 0.0 -7.825421064506588e-05 0.0 -7.825421064506588e-05 0.0
+Number_of_coupled_sites = 3
+Coupled_sites
+0	1	2
+Bathtype = diy
+BathNDOF = 1
+Beta = 0.0
+Frequency_list
+0.000474066260003025
+Coupling_list
+-1.0
+Number_of_coupling_elements = 4
+Coupling_elements
+0 0	1 1	0 2	2 0
+Coupling_coefficients
+-2.624476594231249e-05 0.0 2.624476594231249e-05 0.0 -7.825421064506588e-05 0.0 -7.825421064506588e-05 0.0
+Number_of_coupled_sites = 3
+Coupled_sites
+0	1	2

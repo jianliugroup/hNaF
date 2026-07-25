@@ -1,0 +1,12 @@
+Freqtype = diy
+Freqlist
+0.00117001391135482198752051001923  0.00112704420572705920234681520903
+Masstype = diy
+Masslist
+1.0 1.0
+Coordinate_type = diy
+Coordinate
+0.0 659.1355652475957
+Momentum_type = diy
+Momentum
+0.0 0.0 0.0
