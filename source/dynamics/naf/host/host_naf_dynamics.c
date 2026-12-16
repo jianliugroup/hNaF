@@ -127,7 +127,7 @@ void host_naf_dynamics_parser(
         if(flag_print) printf("Gamma                                      H = 1/2\n");
         _NAF_DYNAMICS_->gamma = 0.5;
     } else if(strcmp("W",buffer) == 0) {
-        _NAF_DYNAMICS_->gamma = (sqrt(_NAF_DYNAMICS_->nF) - 1.0) / _NAF_DYNAMICS_->nF;
+        _NAF_DYNAMICS_->gamma = (sqrt(_NAF_DYNAMICS_->nF + 1.0) - 1.0) / _NAF_DYNAMICS_->nF;
         if(flag_print) printf("Gamma                                      W = %lf\n", _NAF_DYNAMICS_->gamma);
     } else if(strcmp("T",buffer) == 0) {
         if(flag_print) printf("Gamma                                      T = 1/3\n");
