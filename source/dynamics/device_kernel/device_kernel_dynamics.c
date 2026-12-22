@@ -166,7 +166,7 @@ int device_calculateNonHermitianunitary_evolution_matrix_kernel_dynamics(
     for(int en = 0; en < _KERNEL_DYNVAR_->nF; en++)
         for(int em = 0; em < _KERNEL_DYNVAR_->nF; em++)
             for(int ek = 0; ek < _KERNEL_DYNVAR_->nF; ek++)
-                unitary_evolution_matrix[en*_KERNEL_DYNVAR_->nF+em] += _buffer_effective_hamiltonian[en*_KERNEL_DYNVAR_->nF+ek]*conj(_buffer_effective_hamiltonian[em*_KERNEL_DYNVAR_->nF+ek])*_buffer_Veffevexp[ek];
+                unitary_evolution_matrix[en*_KERNEL_DYNVAR_->nF+em] += _buffer_REVec[en*_KERNEL_DYNVAR_->nF+ek] * _buffer_Veffevexp[ek] * _buffer_invREVec[ek*_KERNEL_DYNVAR_->nF+em];
 
     _SAFE_FREE(_buffer_Veffev);
     _SAFE_FREE(_buffer_Veffevexp);

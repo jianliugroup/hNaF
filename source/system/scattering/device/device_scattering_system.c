@@ -558,7 +558,7 @@ void device_scattering_system_force_field_Morse15CP(
         _tmpexp - 1.0,
         2.0
     );
-    locdiabdV[0] = 2.0 * _SCATTERING_MORSE15CP_CONST_ALPHA_ * _SCATTERING_MORSE15CP_CONST_DG_ * (
+    locdiabdV[0] = -2.0 * _SCATTERING_MORSE15CP_CONST_ALPHA_ * _SCATTERING_MORSE15CP_CONST_DG_ * (
         _tmpexp - 1.0
     ) * _tmpexp;
 

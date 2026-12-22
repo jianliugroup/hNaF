@@ -126,7 +126,7 @@ void host_mean_field_dynamics_parser(
         if(flag_print) printf("Gamma                                      H = 1/2\n");
         _MEAN_FIELD_DYNAMICS_->gamma = 0.5;
     } else if(strcmp("W",buffer) == 0) {
-        _MEAN_FIELD_DYNAMICS_->gamma = (sqrt(_MEAN_FIELD_DYNAMICS_->nF) - 1.0) / _MEAN_FIELD_DYNAMICS_->nF;
+        _MEAN_FIELD_DYNAMICS_->gamma = (sqrt(_MEAN_FIELD_DYNAMICS_->nF + 1.0) - 1.0) / _MEAN_FIELD_DYNAMICS_->nF;
         if(flag_print) printf("Gamma                                      W = %lf\n", _MEAN_FIELD_DYNAMICS_->gamma);
     } else if(strcmp("T",buffer) == 0) {
         if(flag_print) printf("Gamma                                      T = 1/3\n");

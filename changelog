@@ -1,0 +1,7 @@
+# hNaF changelog
+
+## Bug Fixes, 2026-12-02
+
+- Fixed a typo of missing a minus sign of the potential derivative in `device_scattering_system_force_field_Morse15CP(...)`.
+- Fixed the incorrect value of $\gamma_W$ in $\gamma$-selector in `mean_field_dynamics`, `naf_dynamics` and `meyer_miller_tcf`. The original version uses a flexible input of $\gamma$ and is hense unaffected. [TODO. Fix the tutorial]
+- Fixed non-Hermitian evolution in device_calculateNonHermitianunitary_evolution_matrix_kernel_dynamics for mPCSH and other dynamics with density matrix decoherence. [TODO. Test the dynamics and add a macro of experimental features]

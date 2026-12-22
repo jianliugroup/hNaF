@@ -105,7 +105,7 @@ void host_meyer_miller_tcf_parser(
         if(flag_print) printf("Gamma                                      H = 1/2\n");
         _MEYER_MILLER_TCF_->gamma = 0.5;
     } else if(strcmp("W",buffer) == 0) {
-        _MEYER_MILLER_TCF_->gamma = (sqrt(_MEYER_MILLER_TCF_->nF) - 1.0) / _MEYER_MILLER_TCF_->nF;
+        _MEYER_MILLER_TCF_->gamma = (sqrt(_MEYER_MILLER_TCF_->nF + 1.0) - 1.0) / _MEYER_MILLER_TCF_->nF;
         if(flag_print) printf("Gamma                                      W = %lf\n", _MEYER_MILLER_TCF_->gamma);
     } else if(strcmp("T",buffer) == 0) {
         if(flag_print) printf("Gamma                                      T = 1/3\n");
