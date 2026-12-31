@@ -4,7 +4,7 @@
  * @brief Definiton of host functions of spin-boson system
  * @version 1.0
  * 
- * @copyright Peking University 2024
+ * @copyright Peking University 2024-2027
  * 
  */
 
@@ -240,7 +240,7 @@ void host_spin_boson_system_parser(
             //  * where r and L are predefined parameters (in AiC L = 2.362e5 and r = L/2 = 1.181e5)
             //  * we define c_a = w_a lmbd_a as the coupling strength in the common spin boson models
             //  * and w_a and lmbd_a are defined as follows,
-            //  * w_a = a c pi / L, a in [1,N], c = 137.136
+            //  * w_a = a c pi / L, a in [1,N], c = 137.036
             //  * lmbd_a = sqrt(2/eps0/L) sin(a pi r/L), eps0 = 1/4/pi
             //  */
             signalRead = fscanf(fp, "Cavity_L = %lf\n", &cavity_L);
@@ -259,7 +259,7 @@ void host_spin_boson_system_parser(
             if(flag_print) printf("Cavity_r                                   %le\n", cavity_r);
             
             for(int nk = ((ibath==0)?(0):(_SPIN_BOSON_SYSTEM_->nNnB[ibath-1])); nk < _SPIN_BOSON_SYSTEM_->nNnB[ibath]; nk++) {
-                _SPIN_BOSON_SYSTEM_->frequencyList[nk] = (nk-((ibath==0)?(0):(_SPIN_BOSON_SYSTEM_->nNnB[ibath-1]))+1.0)*137.136*_PI/cavity_L;
+                _SPIN_BOSON_SYSTEM_->frequencyList[nk] = (nk-((ibath==0)?(0):(_SPIN_BOSON_SYSTEM_->nNnB[ibath-1]))+1.0)*137.036*_PI/cavity_L;
                 _SPIN_BOSON_SYSTEM_->couplingList[nk] = _SPIN_BOSON_SYSTEM_->frequencyList[nk]*sqrt(8.0*_PI/cavity_L)*sin((nk-((ibath==0)?(0):(_SPIN_BOSON_SYSTEM_->nNnB[ibath-1]))+1.0)*_PI*cavity_r/cavity_L);
             }
 
