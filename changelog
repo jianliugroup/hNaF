@@ -1,5 +1,14 @@
 # hNaF changelog
 
+## Bug Fixes, 2027-01-01
+
+- Fixed several typos related to wrongly swapped indices in commutator variables, which has effects with complex Hamiltonian.
+- Fixed a typo that the contracted indices of force and dynamical effective density matrix in `mean_field_cv_dynamics` were wrongly contracted, which has effects on complex Hamiltonian.
+
+## Bug Fixes, 2026-12-31
+
+- Fixed a typo of wrong speed of light in the construction of cavity model.
+
 ## Bug Fixes, 2026-12-02
 
 - Fixed a typo of missing a minus sign of the potential derivative in `device_scattering_system_force_field_Morse15CP(...)`.

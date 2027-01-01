@@ -96,7 +96,7 @@ int device_mean_field_cv_dynamics_run(
                     _buffer_af[ek*_MEAN_FIELD_CV_DYNVAR_->nF+el] = 0.5*_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicg[ek]*conj(_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicg[el]);
                     for(int cvk = 0; cvk < _MEAN_FIELD_CV_DYNVAR_->nF; cvk++) {
                         _buffer_af[ek*_MEAN_FIELD_CV_DYNVAR_->nF+el] -= 0.5*_MEAN_FIELD_CV_DYNVAR_->locElectronicCVs[cvk]*(
-                            _MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+el]*conj(_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+ek])
+                            _MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+ek]*conj(_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+el])
                         );
                     }
                 }
@@ -132,7 +132,7 @@ int device_mean_field_cv_dynamics_run(
                     _buffer_af[em*_MEAN_FIELD_CV_DYNVAR_->nF+en] = 0.5*_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicg[em]*conj(_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicg[en]);
                     for(int cvk = 0; cvk < _MEAN_FIELD_CV_DYNVAR_->nF; cvk++) {
                         _buffer_af[em*_MEAN_FIELD_CV_DYNVAR_->nF+en] -= 0.5*_MEAN_FIELD_CV_DYNVAR_->locElectronicCVs[cvk]*(
-                            _MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+en]*conj(_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+em])
+                            _MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+em]*conj(_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+en])
                         );
                     }
                 }
@@ -142,7 +142,7 @@ int device_mean_field_cv_dynamics_run(
                 for(int em = 0; em <  _MEAN_FIELD_CV_DYNVAR_->nF; em++) {
                     for(int en = 0; en <  _MEAN_FIELD_CV_DYNVAR_->nF; en++) {
                         _MEAN_FIELD_CV_DYNVAR_->locNuclearForce[nk] += creal(
-                            (-_MEAN_FIELD_CV_DYNVAR_->locdiabdV[em* _MEAN_FIELD_CV_DYNVAR_->nF*_MEAN_FIELD_CV_DYNVAR_->nN+en* _MEAN_FIELD_CV_DYNVAR_->nN+nk])*_buffer_af[em*_MEAN_FIELD_CV_DYNVAR_->nF+en]
+                            (-_MEAN_FIELD_CV_DYNVAR_->locdiabdV[em* _MEAN_FIELD_CV_DYNVAR_->nF*_MEAN_FIELD_CV_DYNVAR_->nN+en* _MEAN_FIELD_CV_DYNVAR_->nN+nk])*_buffer_af[en*_MEAN_FIELD_CV_DYNVAR_->nF+em]
                         );
                     }
                 }
@@ -284,7 +284,7 @@ int device_mean_field_cv_dynamics_run(
                     _buffer_af[ek*_MEAN_FIELD_CV_DYNVAR_->nF+el] = 0.5*_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicg[ek]*conj(_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicg[el]);
                     for(int cvk = 0; cvk < _MEAN_FIELD_CV_DYNVAR_->nF; cvk++) {
                         _buffer_af[ek*_MEAN_FIELD_CV_DYNVAR_->nF+el] -= 0.5*_MEAN_FIELD_CV_DYNVAR_->locElectronicCVs[cvk]*(
-                            _MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+el]*conj(_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+ek])
+                            _MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+ek]*conj(_MEAN_FIELD_CV_DYNVAR_->locadiaElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+el])
                         );
                     }
                 }
@@ -320,7 +320,7 @@ int device_mean_field_cv_dynamics_run(
                     _buffer_af[em*_MEAN_FIELD_CV_DYNVAR_->nF+en] = 0.5*_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicg[em]*conj(_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicg[en]);
                     for(int cvk = 0; cvk < _MEAN_FIELD_CV_DYNVAR_->nF; cvk++) {
                         _buffer_af[em*_MEAN_FIELD_CV_DYNVAR_->nF+en] -= 0.5*_MEAN_FIELD_CV_DYNVAR_->locElectronicCVs[cvk]*(
-                            _MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+en]*conj(_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+em])
+                            _MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+em]*conj(_MEAN_FIELD_CV_DYNVAR_->locdiabElectronicCVg[cvk*_MEAN_FIELD_CV_DYNVAR_->nF+en])
                         );
                     }
                 }
@@ -330,7 +330,7 @@ int device_mean_field_cv_dynamics_run(
                 for(int em = 0; em <  _MEAN_FIELD_CV_DYNVAR_->nF; em++) {
                     for(int en = 0; en <  _MEAN_FIELD_CV_DYNVAR_->nF; en++) {
                         _MEAN_FIELD_CV_DYNVAR_->locNuclearForce[nk] += creal(
-                            (-_MEAN_FIELD_CV_DYNVAR_->locdiabdV[em* _MEAN_FIELD_CV_DYNVAR_->nF*_MEAN_FIELD_CV_DYNVAR_->nN+en* _MEAN_FIELD_CV_DYNVAR_->nN+nk])*_buffer_af[em*_MEAN_FIELD_CV_DYNVAR_->nF+en]
+                            (-_MEAN_FIELD_CV_DYNVAR_->locdiabdV[em* _MEAN_FIELD_CV_DYNVAR_->nF*_MEAN_FIELD_CV_DYNVAR_->nN+en* _MEAN_FIELD_CV_DYNVAR_->nN+nk])*_buffer_af[en*_MEAN_FIELD_CV_DYNVAR_->nF+em]
                         );
                     }
                 }

@@ -271,7 +271,7 @@ int device_nafcv_dynamics_run(
                                 _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] = 0.5*_NAFCV_DYNVAR_->locadiaElectronicg[ek]*conj(_NAFCV_DYNVAR_->locadiaElectronicg[el]);
                                 for(int cvk = 0; cvk < _NAFCV_DYNVAR_->nF; cvk++) {
                                     _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] -= 0.5*_NAFCV_DYNVAR_->locElectronicCVs[cvk]*(
-                                        _NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el]*conj(_NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek])
+                                        _NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek]*conj(_NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el])
                                     );
                                 }
                             }
@@ -307,7 +307,7 @@ int device_nafcv_dynamics_run(
                                 _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] = 0.5*_NAFCV_DYNVAR_->locdiabElectronicg[ek]*conj(_NAFCV_DYNVAR_->locdiabElectronicg[el]);
                                 for(int cvk = 0; cvk < _NAFCV_DYNVAR_->nF; cvk++) {
                                     _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] -= 0.5*_NAFCV_DYNVAR_->locElectronicCVs[cvk]*(
-                                        _NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el]*conj(_NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek])
+                                        _NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek]*conj(_NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el])
                                     );
                                 }
                             }
@@ -753,7 +753,7 @@ int device_nafcv_dynamics_run(
                                 _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] = 0.5*_NAFCV_DYNVAR_->locadiaElectronicg[ek]*conj(_NAFCV_DYNVAR_->locadiaElectronicg[el]);
                                 for(int cvk = 0; cvk < _NAFCV_DYNVAR_->nF; cvk++) {
                                     _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] -= 0.5*_NAFCV_DYNVAR_->locElectronicCVs[cvk]*(
-                                        _NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el]*conj(_NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek])
+                                        _NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek]*conj(_NAFCV_DYNVAR_->locadiaElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el])
                                     );
                                 }
                             }
@@ -789,7 +789,7 @@ int device_nafcv_dynamics_run(
                                 _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] = 0.5*_NAFCV_DYNVAR_->locdiabElectronicg[ek]*conj(_NAFCV_DYNVAR_->locdiabElectronicg[el]);
                                 for(int cvk = 0; cvk < _NAFCV_DYNVAR_->nF; cvk++) {
                                     _buffer_af[ek*_NAFCV_DYNVAR_->nF+el] -= 0.5*_NAFCV_DYNVAR_->locElectronicCVs[cvk]*(
-                                        _NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el]*conj(_NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek])
+                                        _NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+ek]*conj(_NAFCV_DYNVAR_->locdiabElectronicCVg[cvk*_NAFCV_DYNVAR_->nF+el])
                                     );
                                 }
                             }
